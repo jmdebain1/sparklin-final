@@ -76,7 +76,7 @@ $heroImage      = $post['hero_image']
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,46,.2) 0%,rgba(26,26,46,.85) 100%);"></div>
 </div>
 <?php endif; ?>
-<article style="padding:60px clamp(20px,5vw,80px);">
+<article data-sk-article="<?= htmlspecialchars($post['slug']) ?>" data-sk-title="<?= htmlspecialchars($post['title']) ?>" data-sk-category="<?= htmlspecialchars($post['category'] ?? '') ?>" style="padding:60px clamp(20px,5vw,80px);">
   <div class="sk-wrap sk-wrap--narrow blog-body">
     <?php if (!empty($post['category'])): ?>
     <div style="font-size:12px;font-weight:600;color:var(--text-light);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;"><?= htmlspecialchars($post['category']) ?></div>

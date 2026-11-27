@@ -245,6 +245,7 @@ foreach ($guides as $g) {
       if(!resp.ok){ err.textContent = data.error || 'Une erreur est survenue, merci de réessayer.'; err.style.display = 'block'; btn.disabled = false; btn.innerHTML = label; return; }
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({event:'form_submission', form_name:'livre_blanc_'+current});
+      window.dataLayer.push({event:'livre_blanc_download', guide:current});
       if(typeof gtag==='function') gtag('event','lead_form_submit',{form_name:'livre_blanc_'+current});
       $('lbx-ok-mail').textContent = email;
       $('lbx-form-wrap').style.display = 'none'; $('lbx-ok').style.display = 'flex';

@@ -30,6 +30,14 @@ Run locally: `php -S localhost:8080 -t .` (or `preview_start` with `.claude/laun
 
 ## Modifications
 
+### 2026-11-27 (mesure : Consent Mode v2 + événements blog)
+- **Consent Mode v2** : `sk_tracking_head()` (`includes/seo.php`, réutilisée par `404.php`) pose le consentement par défaut en « denied » (ad_storage, ad_user_data,
+  ad_personalization, analytics_storage) AVANT gtag.js/GTM, le restaure depuis `localStorage.sk_cookie_consent`, et le bandeau (`includes/footer.php`) envoie
+  `gtag('consent','update',…)` + l'événement `cookie_consent_accepted|refused`. Le conteneur GTM `GTM-MLZH6M32` était vide (aucun tag) : GA4 reste à y créer.
+- **`assets/js/tracking.js`** (chargé par le footer) pousse dans le dataLayer : `blog_scroll` (25/50/75/90 %), `blog_read` (≥60 % + 45 s visibles), `cta_click`
+  (contact, livre blanc, produits, app, cas ; paramètres cta_type/location/article_*), `file_download` (PDF…). `blog/post.php` expose `data-sk-article/title/category`.
+  `livre-blanc/index.php` pousse aussi `livre_blanc_download` (guide). À brancher dans GTM via déclencheurs « Événement personnalisé ».
+
 ### 2026-11-25 (livres blancs sectoriels, pré-prod)
 - **Page `/livre-blanc/`** (`livre-blanc/index.php`, remplace l'ancienne page unique ; `/livres-blancs/` redirige en 301) : 6 guides  : mockup + modale de formulaire (e-mail, prénom, établissement).
   PDF dans `assets/livres-blancs/`, mockups dans `assets/images/livres-blancs/` (golf = mockup généré à partir de la couverture du PDF).

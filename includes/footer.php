@@ -83,6 +83,7 @@
   </div>
 </footer>
 <script src="/assets/js/app.js"></script>
+<script src="/assets/js/tracking.js" defer></script>
 <script src="/assets/js/sparklin-interconnect.js"></script>
 <script>
 (function() {
@@ -167,7 +168,11 @@ document.addEventListener('DOMContentLoaded', function() {
       banner.style.animation = 'skCookieIn .25s ease-out reverse';
       setTimeout(function(){ banner.style.display = 'none'; }, 240);
     }
-    if (accepted) {
+    if (typeof gtag === 'function') {
+      var v = accepted ? 'granted' : 'denied';
+      gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'cookie_consent_' + (accepted ? 'accepted' : 'refused') });
     }
   }
   window.skCookieChoice = skCookieChoice;

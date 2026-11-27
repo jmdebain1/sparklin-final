@@ -28,30 +28,52 @@ if (!function_exists('sk_seo_head')) {
         return $lang === 'fr' ? $u : $u . '?lang=' . $lang;
     }
 
-    function sk_seo_head(array $opts = []): void {
-        // Google Ads (gtag.js) — même point d'entrée commun que GTM ci-dessous,
-        // volontairement absent de l'admin.
-        echo "  <!-- Google tag (gtag.js) -->\n";
-        echo "  <script async src=\"https://www.googletagmanager.com/gtag/js?id=AW-18111265049\"></script>\n";
-        echo "  <script>\n";
-        echo "    window.dataLayer = window.dataLayer || [];\n";
-        echo "    function gtag(){dataLayer.push(arguments);}\n";
-        echo "    gtag('js', new Date());\n";
-        echo "\n";
-        echo "    gtag('config', 'AW-18111265049');\n";
-        echo "  </script>\n";
+    // Balises de mesure (Consent Mode v2 + gtag Google Ads + GTM) — point d'entrée
+    // unique, volontairement absent de l'admin. Le consentement par défaut est
+    // « refusé » ; il est restauré immédiatement depuis le choix mémorisé par le
+    // bandeau cookies (localStorage « sk_cookie_consent », cf. includes/footer.php),
+    // AVANT le chargement de gtag.js / GTM. L'acceptation déclenche
+    // gtag('consent','update',…) depuis le footer.
+    function sk_tracking_head(): void {
+        ?>
+  <!-- Consent Mode v2 : refusé par défaut, restauré avant le chargement des tags -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var granted = false;
+      try { granted = localStorage.getItem('sk_cookie_consent') === 'accepted'; } catch(e){}
+      gtag('consent', 'default', {
+        ad_storage: granted ? 'granted' : 'denied',
+        ad_user_data: granted ? 'granted' : 'denied',
+        ad_personalization: granted ? 'granted' : 'denied',
+        analytics_storage: granted ? 'granted' : 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', true);
+    })();
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18111265049"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'AW-18111265049');
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MLZH6M32');</script>
+  <!-- End Google Tag Manager -->
+<?php
+    }
 
-        // Google Tag Manager — présent sur toutes les pages publiques via ce
-        // point d'entrée commun (sk_seo_head() est appelé dans le <head> de
-        // chaque page). Volontairement absent de l'admin (admin-blog/*.php
-        // n'appelle pas sk_seo_head) : pas de tracking visiteur sur l'outil interne.
-        echo "  <!-- Google Tag Manager -->\n";
-        echo "  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n";
-        echo "  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\n";
-        echo "  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n";
-        echo "  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n";
-        echo "  })(window,document,'script','dataLayer','GTM-MLZH6M32');</script>\n";
-        echo "  <!-- End Google Tag Manager -->\n";
+    function sk_seo_head(array $opts = []): void {
+        sk_tracking_head();
 
         $langs = ['fr','en','de','es','th','ms','id','tr','vi','fil'];
         $cur   = function_exists('lang') ? lang() : 'fr';
