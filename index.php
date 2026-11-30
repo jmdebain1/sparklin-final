@@ -436,7 +436,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </a>
       <a class="home-pcard" href="/spark-go-e/">
         <div class="home-pcard-img">
-          <img src="/assets/images/goe-front-2026.jpg" alt="Spark x go-e — Borne accélérée 7–22 kW Sparklin"/>
+          <img src="/assets/images/goe-front-2026.jpg" alt="Spark x go-e — Borne accélérée 7,4–22 kW Sparklin"/>
           <div class="home-pcard-badge" data-i18n="gamme.s3.chip1a"><?= tr('gamme.s3.chip1a') ?></div>
         </div>
         <div class="home-pcard-body">
@@ -629,7 +629,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <ul>
         <li><a href="/spark-1/">Spark 1 — 3,7 kW</a></li>
         <li><a href="/spark-plus/">Spark Plus — 3,7 kW Premium</a></li>
-        <li><a href="/spark-go-e/">Spark x go-e — 7–22 kW</a></li>
+        <li><a href="/spark-go-e/">Spark x go-e — 7,4–22 kW</a></li>
       </ul>
     </div>
 

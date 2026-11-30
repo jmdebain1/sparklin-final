@@ -41,7 +41,7 @@ l'achat et à l'installation qu'une borne rapide, et évite le renforcement du r
   client, compteur MID certifié (facturation juridiquement opposable), QR Code dynamique,
   Plug & Charge, détecteur de véhicule tampon, connectivité WiFi/4G/RJ45/Mesh, OCPP 1.6J.
   Répond aux obligations LOM 2024 pour parkings professionnels.
-- **Spark x go-e** (Core & Pro, partenariat go-e, Autriche) — charge accélérée 7 à 22 kW,
+- **Spark x go-e** (Core & Pro, partenariat go-e, Autriche) — charge accélérée 7,4 à 22 kW,
   câble T2S 6m, IP55/IP66 selon modèle, -25°/-30°C à +45°/+50°C, OCPP 1.6 JSON, CE,
   "Price-Performance Winner" Auto Bild ; la version Pro est certifiée MID. Pour usages
   intensifs : séminaires, séjours courts, emplacements VIP.

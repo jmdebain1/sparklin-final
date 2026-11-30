@@ -43,7 +43,7 @@
       <ul>
         <li><a href="/spark-1/">Spark 1 — 3,7 kW</a></li>
         <li><a href="/spark-plus/">Spark Plus — 3,7 kW Premium</a></li>
-        <li><a href="/spark-go-e/">Spark x go-e — 7–22 kW</a></li>
+        <li><a href="/spark-go-e/">Spark x go-e — 7,4–22 kW</a></li>
       </ul>
     </div>
     <div class="footer-col">
