@@ -1,11 +1,22 @@
 /* Sparklin — événements de mesure poussés dans le dataLayer (lus par GTM).
- * Aucun cookie ici : le consentement est géré par Consent Mode v2 (includes/seo.php).
+ * Chargé par sk_tracking_head() (includes/seo.php), donc sur toutes les pages publiques.
+ * Aucun cookie ici : consentement Consent Mode v2 (défaut dans seo.php, mise à jour ci-dessous).
  * Événements : blog_scroll, blog_read, cta_click, file_download.
  * À brancher dans GTM : déclencheur « Événement personnalisé » + variables de couche de données. */
 (function () {
   'use strict';
   var dl = (window.dataLayer = window.dataLayer || []);
   function push(o) { try { dl.push(o); } catch (e) {} }
+
+  /* ── Bandeau cookies : mise à jour du consentement ──
+     Écouté ici (et non dans les footers, copiés dans chaque page) pour valoir partout. */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#sk-cookie-accept, #sk-cookie-reject');
+    if (!b || typeof window.gtag !== 'function') return;
+    var accepted = b.id === 'sk-cookie-accept', v = accepted ? 'granted' : 'denied';
+    window.gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+    push({ event: 'cookie_consent_' + (accepted ? 'accepted' : 'refused') });
+  }, true);
 
   var article = document.querySelector('article[data-sk-article]');
   var lang = document.documentElement.lang || 'fr';

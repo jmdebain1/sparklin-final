@@ -338,6 +338,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   </section>
 </main>
+<?php require_once __DIR__ . '/../../includes/livres-blancs.php'; if (lang() === 'fr'): ?>
+<div class="sk-wrap" style="padding:0 20px 56px;"><?= sk_lb_promo('entreprises') ?></div>
+<?php endif; ?>
 <footer class="site-footer">
   <div class="footer-grid">
 

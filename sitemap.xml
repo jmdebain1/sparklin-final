@@ -194,17 +194,6 @@
   </url>
   <url>
     <loc>https://sparklin.io/livre-blanc/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://sparklin.io/livre-blanc/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sparklin.io/livre-blanc/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://sparklin.io/livre-blanc/?lang=de"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://sparklin.io/livre-blanc/?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="th" href="https://sparklin.io/livre-blanc/?lang=th"/>
-    <xhtml:link rel="alternate" hreflang="ms" href="https://sparklin.io/livre-blanc/?lang=ms"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://sparklin.io/livre-blanc/?lang=id"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://sparklin.io/livre-blanc/?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://sparklin.io/livre-blanc/?lang=vi"/>
-    <xhtml:link rel="alternate" hreflang="fil" href="https://sparklin.io/livre-blanc/?lang=fil"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sparklin.io/livre-blanc/"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -296,5 +285,35 @@
     <loc>https://sparklin.io/politique-confidentialite/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sparklin.io/livre-blanc/entreprises/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sparklin.io/livre-blanc/restaurants/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sparklin.io/livre-blanc/hotels/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sparklin.io/livre-blanc/gites/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sparklin.io/livre-blanc/golf/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sparklin.io/livre-blanc/collectivites/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

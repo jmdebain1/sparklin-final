@@ -30,6 +30,13 @@ Run locally: `php -S localhost:8080 -t .` (or `preview_start` with `.claude/laun
 
 ## Modifications
 
+### 2026-11-30 (une page par livre blanc)
+- Données dans `includes/livres-blancs.php`, gabarit `includes/livre-blanc-guide.php`, pages `/livre-blanc/<cle>/` (entreprises, restaurants, hotels,
+  gites, golf, collectivites) avec formulaire visible ; `/livre-blanc/` renvoie vers elles (plus de modale). Français seul (canonical/hreflang `fr`).
+  PDF en `X-Robots-Tag: noindex`. Encarts `sk_lb_promo()` en fin d'article et sur les cas collectivité, hôtel, PME, collaborateurs.
+- `tracking.js` est désormais chargé par `sk_tracking_head()` et gère la mise à jour du consentement : la plupart des pages ont leur footer en dur
+  et n'étaient pas couvertes par `includes/footer.php`.
+
 ### 2026-11-30 (français optionnel, menu livres blancs, canonical des articles)
 - **Le français devient facultatif** dans les langues d'un article (`posts.languages`, au moins une ; NULL = toutes). On rédige toujours en français.
   `sk_post_available()` (`includes/content.php`) : langue cochée et, si le français est décoché, traduction existante. Une version non publiée rend

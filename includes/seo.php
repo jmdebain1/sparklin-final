@@ -36,7 +36,7 @@ if (!function_exists('sk_seo_head')) {
     // « refusé » ; il est restauré immédiatement depuis le choix mémorisé par le
     // bandeau cookies (localStorage « sk_cookie_consent », cf. includes/footer.php),
     // AVANT le chargement de gtag.js / GTM. L'acceptation déclenche
-    // gtag('consent','update',…) depuis le footer.
+    // gtag('consent','update',…) depuis assets/js/tracking.js.
     function sk_tracking_head(): void {
         ?>
   <!-- Consent Mode v2 : refusé par défaut, restauré avant le chargement des tags -->
@@ -72,6 +72,7 @@ if (!function_exists('sk_seo_head')) {
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-MLZH6M32');</script>
   <!-- End Google Tag Manager -->
+  <script src="/assets/js/tracking.js" defer></script>
 <?php
     }
 
@@ -94,13 +95,12 @@ if (!function_exists('sk_seo_head')) {
             echo "  <meta name=\"robots\" content=\"noindex, nofollow\"/>\n";
         }
 
-        // Canonical auto-référent (par langue → chaque langue est indexable)
-        echo '  <link rel="canonical" href="' . $esc(sk_seo_url($cur)) . "\"/>\n";
-
         // hreflang : une alternance par langue publiée + x-default (fr, sinon
         // anglais, sinon la première) ; 'langs' restreint la liste (articles).
         $alt = !empty($opts['langs']) ? array_values(array_intersect($langs, $opts['langs'])) : $langs;
         $def = in_array('fr', $alt, true) ? 'fr' : (in_array('en', $alt, true) ? 'en' : $alt[0]);
+        // Canonical auto-référent (par langue publiée), sinon langue de référence
+        echo '  <link rel="canonical" href="' . $esc(sk_seo_url(in_array($cur, $alt, true) ? $cur : $def)) . "\"/>\n";
         foreach ($alt as $l) {
             echo '  <link rel="alternate" hreflang="' . $l . '" href="' . $esc(sk_seo_url($l)) . "\"/>\n";
         }

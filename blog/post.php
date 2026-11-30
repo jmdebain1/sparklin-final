@@ -107,6 +107,15 @@ $heroImage      = $post['hero_image']
 
     <?= $post['body_html'] ?>
 
+    <?php
+    require_once __DIR__ . '/../includes/livres-blancs.php';
+    $lbHint = $post['slug']; $lbGuide = 'entreprises';
+    foreach (['collectivite|commune|mairie'=>'collectivites','hotel'=>'hotels','restaurant'=>'restaurants','golf'=>'golf','gite|airbnb|location-saisonniere'=>'gites'] as $re => $k) {
+        if (preg_match("/($re)/", $lbHint)) { $lbGuide = $k; break; }
+    }
+    echo sk_lb_promo($lbGuide);
+    ?>
+
     <div style="margin-top:48px;padding-top:32px;border-top:1px solid var(--border);">
       <a href="/blog/" style="font-size:14px;color:var(--text-mid);text-decoration:none;font-weight:500;"><?= tr('blog.back') ?></a>
     </div>
