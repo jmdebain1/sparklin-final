@@ -43,13 +43,13 @@ function sk_livres_blancs(): array {
     ],
     'sections' => [
       ['Un argument pour attirer et fidéliser', 'Les conducteurs électriques préparent leurs arrêts avec des cartes et des applications comme ChargeMap, où l’on peut chercher par type de lieu. Peu de restaurants proposent la recharge, et moins encore la mettent en avant. La recharge peut être facturée, offerte aux clients de la salle, ou servir à votre personnel pendant son service.'],
-      ['Partir de la durée du repas, pas de la puissance maximale', 'Entre 7,4 et 11 kW, une borne rend déjà un vrai service à un client qui dîne une heure et demie ; 22 kW constitue le haut de gamme pour les véhicules qui l’acceptent. Beaucoup de modèles limitent la recharge en courant alternatif à 7 ou 11 kW. La recharge rapide en courant continu est généralement excessive pour le temps d’un repas.'],
+      ['Partir de la durée du repas, pas de la puissance maximale', 'Spark 1 et Spark Plus délivrent 3,7 kW : pendant un repas d’1 h 30, un client récupère environ 5,5 kWh, soit une trentaine de kilomètres. Pour une recharge plus rapide, Spark by Go-e va de 7 à 22 kW, dans la limite de ce que le véhicule accepte. La recharge rapide en courant continu est généralement excessive pour le temps d’un repas.'],
       ['Ce que dit la loi', 'Depuis le 1er janvier 2025, un bâtiment non résidentiel existant dont le parking compte plus de 20 places doit disposer d’au moins un point de recharge accessible PMR, puis d’un point par tranche de 20 places. Beaucoup de restaurants ont un parking plus petit et ne sont pas concernés. Une exemption existe pour les PME propriétaires et occupantes. Au-delà de 3,7 kW, l’installation est confiée à un professionnel qualifié IRVE.'],
       ['Protéger la cuisine', 'Les pics de consommation de la cuisine coïncident avec ceux de vos clients. Un module de gestion de l’énergie ajuste la puissance des bornes pour éviter un dépassement au moment du coup de feu.'],
     ],
     'faq' => [
       ['Puis-je réserver les bornes à mes clients ?', 'Oui. La loi compte des points de recharge et n’oblige pas à ouvrir les bornes aux non-clients.'],
-      ['Combien d’autonomie un client récupère-t-il ?', 'À titre d’ordre de grandeur, environ 65 km en 1 h 30 à 7,4 kW, pour une consommation de 17 kWh aux 100 km.'],
+      ['Combien d’autonomie un client récupère-t-il ?', 'À titre d’ordre de grandeur, environ 30 km en 1 h 30 à 3,7 kW, pour une consommation de 17 kWh aux 100 km.'],
     ],
   ],
   'hotels' => [
@@ -65,12 +65,12 @@ function sk_livres_blancs(): array {
     ],
     'sections' => [
       ['Pourquoi s’équiper maintenant', 'La recharge sur place permet d’arriver, brancher et repartir le lendemain avec une batterie pleine. Les grandes chaînes ont annoncé des programmes d’équipement ; pour un hôtel indépendant, l’enjeu est de ne pas leur laisser cet avantage. La borne sert aussi aux voyageurs d’affaires, aux séminaires et aux clients du restaurant, et appuie votre démarche environnementale.'],
-      ['Deux usages, deux puissances', 'Le client qui dort chez vous laisse sa voiture 10 à 14 heures : 7,4 kW en courant alternatif suffisent largement. Le client de passage, présent 2 à 4 heures pour un déjeuner ou une réunion, tire parti d’une borne de 22 kW si son véhicule l’accepte.'],
+      ['Deux usages, deux puissances', 'Le client qui dort chez vous laisse sa voiture 10 à 14 heures : à 3,7 kW (Spark 1, Spark Plus), il récupère environ 37 à 52 kWh, soit de l’ordre de 200 à 300 km. Le client de passage, présent 2 à 4 heures pour un déjeuner ou une réunion, profite davantage d’une borne plus puissante, comme Spark by Go-e (7 à 22 kW), si son véhicule l’accepte.'],
       ['Ce que dit la loi', 'Depuis le 1er janvier 2025, un hôtel existant dont le parking compte plus de 20 places doit disposer d’au moins un point de recharge sur une place PMR, puis d’un point par tranche de 20 places. Un hôtel possédé et occupé par une PME est exempté. Un hôtel neuf ou fortement rénové doit prévoir le pré-équipement dès 10 places.'],
       ['Facturer et piloter', 'La recharge peut être incluse, offerte ou facturée au kWh. Un pilotage de l’énergie fait charger les véhicules quand l’hôtel consomme peu, notamment la nuit, sans dépasser la puissance souscrite.'],
     ],
     'faq' => [
-      ['La borne convient-elle à tous les véhicules ?', 'Le connecteur Type 2 est le standard européen, compatible avec la quasi-totalité des véhicules électriques et hybrides rechargeables.'],
+      ['Comment le client branche-t-il son véhicule ?', 'Spark 1 est équipée d’une prise de type E/F : le client utilise son câble de recharge sur prise domestique. Spark by Go-e dispose d’un câble Type 2.'],
       ['Faut-il ouvrir les bornes au public ?', 'Non. Si vous le faites, des règles s’appliquent : paiement par carte sans abonnement, prix affiché et interopérabilité.'],
     ],
   ],
@@ -87,7 +87,7 @@ function sk_livres_blancs(): array {
     ],
     'sections' => [
       ['Ce que la borne apporte à votre annonce', 'Airbnb et Booking proposent un filtre « borne de recharge ». Préciser le type de borne, sa puissance et les conditions d’accès répond directement à la question du voyageur, aide à vous différencier et à soutenir votre tarif.'],
-      ['La nuit suffit', 'Un véhicule reste en général 10 à 14 heures à l’arrêt. À 7,4 kW, cela représente environ 74 à 100 kWh, de quoi recharger la grande majorité des véhicules. Inutile de viser la puissance maximale.'],
+      ['La nuit fait l’essentiel', 'Un véhicule reste en général 10 à 14 heures à l’arrêt. À 3,7 kW, cela représente environ 37 à 52 kWh, soit de l’ordre de 200 à 300 km : de quoi repartir sereinement. Inutile de viser la puissance maximale.'],
       ['Obligatoire ou pas ?', 'Pour la plupart des gîtes et locations saisonnières, qui comptent quelques places seulement, la loi n’impose pas de borne. L’obligation concerne les parkings non résidentiels de plus de 20 places, par exemple un domaine regroupant plusieurs gîtes. En copropriété, le « droit à la prise » permet de demander l’installation sur sa place, à ses frais. L’installation est réalisée par un professionnel qualifié IRVE.'],
       ['Refacturer et rester protégé', 'La refacturation au kWh réellement consommé est la plus transparente. Prévenez votre assureur, expliquez l’usage de la borne dans le livret d’accueil et pilotez la puissance pour éviter que le disjoncteur saute en soirée.'],
     ],
@@ -114,7 +114,7 @@ function sk_livres_blancs(): array {
       ['Prévoir les travaux', 'Le génie civil est souvent le premier poste de coût lorsque le parking est éloigné du clubhouse. L’anticiper, par exemple lors d’une réfection du parking, permet de mutualiser les tranchées.'],
     ],
     'faq' => [
-      ['Quelle énergie un joueur récupère-t-il ?', 'Environ 30 à 40 kWh pendant une partie avec une borne de 7,4 kW.'],
+      ['Quelle énergie un joueur récupère-t-il ?', 'Environ 15 à 18 kWh pendant une partie de 4 à 5 heures à 3,7 kW, soit de l’ordre de 90 à 100 km.'],
       ['Peut-on réserver la recharge aux membres ?', 'Oui, par exemple avec des badges remis à l’accueil et des horaires d’accès définis dans la supervision.'],
     ],
   ],
