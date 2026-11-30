@@ -24,6 +24,15 @@
 #    sitemap déjà construits dessus) en réécrivant en interne vers le
 #    HTML pré-rendu pour cette langue, sans changer l'URL affichée. ──
 
+# Ancienne URL des articles (canonical erroné jusqu'au 2026-11-30) : à garder
+# AVANT les réécritures ?lang= ci-dessous, qui sinon la servaient en 404.
+[[redirects]]
+  from = "/blog/post.php"
+  query = {lang = ":lang"}
+  force = true
+  to = "/blog/?lang=:lang"
+  status = 301
+
 [[redirects]]
   from = "/"
   query = {lang = ":lang"}
@@ -229,6 +238,79 @@
 [[redirects]]
   from = "/en/job-offer-*"
   to = "/?lang=en"
+  status = 301
+
+# Mêmes anciennes URLs sous leur forme encodée : une règle écrite avec des accents
+# ne correspond pas à la requête réelle (%C3%A9) et tombait en 404.
+[[redirects]]
+  from = "/notre-soci%C3%A9t%C3%A9"
+  to = "/a-propos/"
+  status = 301
+
+[[redirects]]
+  from = "/en/notre-soci%C3%A9t%C3%A9"
+  to = "/a-propos/?lang=en"
+  status = 301
+
+[[redirects]]
+  from = "/borne-de-recharge-connect%C3%A9e-triphas%C3%A9e-et-renforc%C3%A9e"
+  to = "/spark-plus/"
+  status = 301
+
+[[redirects]]
+  from = "/borne-de-recharge-connect%C3%A9e-monophas%C3%A9e-et-renforc%C3%A9e"
+  to = "/spark-1/"
+  status = 301
+
+[[redirects]]
+  from = "/en/borne-de-recharge-connect%C3%A9e-monophas%C3%A9e-et-renforc%C3%A9e"
+  to = "/spark-1/?lang=en"
+  status = 301
+
+[[redirects]]
+  from = "/prise-de-recharge-lente-connect%C3%A9e-et-renforc%C3%A9e"
+  to = "/spark-1/"
+  status = 301
+
+[[redirects]]
+  from = "/mentions-l%C3%A9gales"
+  to = "/mentions-legales/"
+  status = 301
+
+[[redirects]]
+  from = "/mentions-légales"
+  to = "/mentions-legales/"
+  status = 301
+
+[[redirects]]
+  from = "/nos-bornes"
+  to = "/"
+  status = 301
+
+# Anciennes pages anglaises qui retombaient sur l'accueil via /en/*.
+[[redirects]]
+  from = "/en/contact"
+  to = "/contact/?lang=en"
+  status = 301
+
+[[redirects]]
+  from = "/en/blog"
+  to = "/blog/?lang=en"
+  status = 301
+
+[[redirects]]
+  from = "/en/cgu-app"
+  to = "/cgu-app/?lang=en"
+  status = 301
+
+[[redirects]]
+  from = "/en/borne-de-recharge-connect%C3%A9e-triphas%C3%A9e-et-renforc%C3%A9e"
+  to = "/spark-plus/?lang=en"
+  status = 301
+
+[[redirects]]
+  from = "/en/prise-de-recharge-lente-connect%C3%A9e-et-renforc%C3%A9e"
+  to = "/spark-1/?lang=en"
   status = 301
 
 # Filet de sécurité pour toute autre ancienne URL /en/... non mappée

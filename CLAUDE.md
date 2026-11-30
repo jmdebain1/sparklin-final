@@ -30,6 +30,10 @@ Run locally: `php -S localhost:8080 -t .` (or `preview_start` with `.claude/laun
 
 ## Modifications
 
+### 2026-11-30 (redirections, rapports Search Console)
+- `netlify.toml` : une ancienne URL accentuée doit être écrite **encodée** (`%C3%A9`) dans `from`, sinon la règle ne s'applique pas. Les règles
+  visant une URL avec `?lang=` (ex. `/blog/post.php`) doivent précéder les réécritures `?lang=` génériques.
+
 ### 2026-11-30 (une page par livre blanc)
 - Données dans `includes/livres-blancs.php`, gabarit `includes/livre-blanc-guide.php`, pages `/livre-blanc/<cle>/` (entreprises, restaurants, hotels,
   gites, golf, collectivites) avec formulaire visible ; `/livre-blanc/` renvoie vers elles (plus de modale). Français seul (canonical/hreflang `fr`).
