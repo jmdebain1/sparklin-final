@@ -18,6 +18,9 @@ if (!function_exists('sk_seo_head')) {
 
     // Chemin courant sans query string (ex. /spark-pilot/).
     function sk_seo_path(): string {
+        // Les articles sont pré-rendus via /blog/post.php?slug=X : la page impose
+        // alors son URL publique ($GLOBALS['sk_seo_path']).
+        if (!empty($GLOBALS['sk_seo_path'])) return $GLOBALS['sk_seo_path'];
         $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
         return ($path === null || $path === '') ? '/' : $path;
     }
@@ -94,11 +97,14 @@ if (!function_exists('sk_seo_head')) {
         // Canonical auto-référent (par langue → chaque langue est indexable)
         echo '  <link rel="canonical" href="' . $esc(sk_seo_url($cur)) . "\"/>\n";
 
-        // hreflang : une alternance par langue + x-default (fr)
-        foreach ($langs as $l) {
+        // hreflang : une alternance par langue publiée + x-default (fr, sinon
+        // anglais, sinon la première) ; 'langs' restreint la liste (articles).
+        $alt = !empty($opts['langs']) ? array_values(array_intersect($langs, $opts['langs'])) : $langs;
+        $def = in_array('fr', $alt, true) ? 'fr' : (in_array('en', $alt, true) ? 'en' : $alt[0]);
+        foreach ($alt as $l) {
             echo '  <link rel="alternate" hreflang="' . $l . '" href="' . $esc(sk_seo_url($l)) . "\"/>\n";
         }
-        echo '  <link rel="alternate" hreflang="x-default" href="' . $esc(sk_seo_url('fr')) . "\"/>\n";
+        echo '  <link rel="alternate" hreflang="x-default" href="' . $esc(sk_seo_url($def)) . "\"/>\n";
 
         // Open Graph / Twitter
         $loc = ['fr'=>'fr_FR','en'=>'en_US','de'=>'de_DE','es'=>'es_ES','th'=>'th_TH','ms'=>'ms_MY','id'=>'id_ID','tr'=>'tr_TR','vi'=>'vi_VN','fil'=>'fil_PH'];
@@ -120,7 +126,7 @@ if (!function_exists('sk_seo_head')) {
         }
         echo '  <meta property="og:locale" content="' . ($loc[$cur] ?? 'fr_FR') . "\"/>\n";
         foreach ($loc as $l => $lc) {
-            if ($l !== $cur) echo '  <meta property="og:locale:alternate" content="' . $lc . "\"/>\n";
+            if ($l !== $cur && in_array($l, $alt, true)) echo '  <meta property="og:locale:alternate" content="' . $lc . "\"/>\n";
         }
         echo '  <meta name="twitter:card" content="summary_large_image"/>' . "\n";
         echo '  <meta name="twitter:image" content="' . $esc($img) . "\"/>\n";

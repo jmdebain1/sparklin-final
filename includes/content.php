@@ -64,11 +64,26 @@ function getPostTranslations(string $lang): array {
 }
 
 // Un article n'est proposé dans une langue que si elle fait partie de ses
-// "languages" (choix fait dans l'admin) ; NULL = toutes les langues du site.
+// "languages" (choix fait dans l'admin, français compris) ; NULL = toutes.
 function sk_post_in_lang(array $post, string $lang): bool {
-    if ($lang === 'fr') return true;
     $l = $post['languages'] ?? null;
-    return !is_array($l) || in_array($lang, $l, true);
+    return !is_array($l) || !$l || in_array($lang, $l, true);
+}
+
+// Visible dans cette langue : sélectionnée et, si l'article ne sort pas en
+// français, déjà traduite (sinon le texte français apparaîtrait en repli).
+function sk_post_available(array $post, string $lang): bool {
+    if (!sk_post_in_lang($post, $lang)) return false;
+    if ($lang === 'fr' || sk_post_in_lang($post, 'fr')) return true;
+    return isset(getPostTranslations($lang)[(string)$post['id']]);
+}
+
+// Langue de repli d'un article indisponible : anglais, sinon la première disponible.
+function sk_post_fallback_lang(array $post): ?string {
+    foreach (['en','fr','ms','de','es','th','id','tr','vi','fil'] as $l) {
+        if (sk_post_available($post, $l)) return $l;
+    }
+    return null;
 }
 
 function sk_apply_post_translation(array $post, string $lang): array {
@@ -83,7 +98,7 @@ function sk_apply_post_translation(array $post, string $lang): array {
 
 function getPublishedPosts(?string $lang = null): array {
     $lang = $lang ?? (function_exists('lang') ? lang() : 'fr');
-    $posts = array_filter(getPublishedPostsFr(), fn($p) => sk_post_in_lang($p, $lang));
+    $posts = array_filter(getPublishedPostsFr(), fn($p) => sk_post_available($p, $lang));
     return array_values(array_map(fn($p) => sk_apply_post_translation($p, $lang), $posts));
 }
 

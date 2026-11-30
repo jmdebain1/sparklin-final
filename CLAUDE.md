@@ -30,6 +30,14 @@ Run locally: `php -S localhost:8080 -t .` (or `preview_start` with `.claude/laun
 
 ## Modifications
 
+### 2026-11-30 (français optionnel, menu livres blancs, canonical des articles)
+- **Le français devient facultatif** dans les langues d'un article (`posts.languages`, au moins une ; NULL = toutes). On rédige toujours en français.
+  `sk_post_available()` (`includes/content.php`) : langue cochée et, si le français est décoché, traduction existante. Une version non publiée rend
+  une page de renvoi `noindex` (anglais en priorité) ; hreflang, sitemap et IndexNow ne déclarent que les langues publiées.
+- **Correctif SEO** : les articles pré-rendus déclaraient `/blog/post.php` en canonical/hreflang/og:url. `blog/post.php` impose désormais
+  `$GLOBALS['sk_seo_path']`.
+- **Menu** : « Nos livres blancs 2026 » (clés i18n `nav.lb_menu`, `nav.lb_menu_sub`, 10 langues). Le lien du footer garde `footer.lnk.lb`.
+
 ### 2026-11-27 (mesure : Consent Mode v2 + événements blog)
 - **Consent Mode v2** : `sk_tracking_head()` (`includes/seo.php`, réutilisée par `404.php`) pose le consentement par défaut en « denied » (ad_storage, ad_user_data,
   ad_personalization, analytics_storage) AVANT gtag.js/GTM, le restaure depuis `localStorage.sk_cookie_consent`, et le bandeau (`includes/footer.php`) envoie

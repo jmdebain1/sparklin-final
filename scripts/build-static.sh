@@ -121,11 +121,11 @@ if [ -z "$SB_URL" ] || [ -z "$SB_KEY" ]; then
   cp "$ROOT/sitemap.xml" "$DIST/sitemap.xml"
 else
   slugs=$(curl -s -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" \
-    "$SB_URL/rest/v1/posts?select=slug&status=eq.published" | \
-    php -r '$d=json_decode(stream_get_contents(STDIN),true); foreach(($d?:[]) as $r){echo $r["slug"]."\n";}')
+    "$SB_URL/rest/v1/posts?select=slug,languages&status=eq.published" | \
+    php -r '$d=json_decode(stream_get_contents(STDIN),true); foreach(($d?:[]) as $r){echo $r["slug"]."|".implode(",", $r["languages"] ?? [])."\n";}')
 
   n_posts=0
-  while IFS= read -r slug; do
+  while IFS='|' read -r slug _langs; do
     [ -z "$slug" ] && continue
     n_posts=$((n_posts+1))
     fetch "http://$HOST:$PORT/blog/post.php?slug=$slug" "$DIST/blog/$slug/index.html" || fail=1
@@ -144,20 +144,23 @@ else
     $template = file_get_contents($argv[1]);
     $slugsRaw = trim($argv[2]);
     $slugs = $slugsRaw === "" ? [] : explode("\n", $slugsRaw);
-    $langs = ["en","de","es","th","ms","id","tr","vi","fil"];
+    $all = ["fr","en","de","es","th","ms","id","tr","vi","fil"];
 
     $frag = "";
-    foreach ($slugs as $slug) {
-      $slug = trim($slug);
+    foreach ($slugs as $line) {
+      [$slug, $sel] = array_pad(explode("|", trim($line)), 2, "");
       if ($slug === "") continue;
+      // seules les langues choisies pour l article (vide = toutes)
+      $langs = $sel === "" ? $all : array_values(array_intersect($all, explode(",", $sel)));
       $base = "https://sparklin.io/blog/$slug/";
+      $url = fn($l) => $l === "fr" ? $base : "{$base}?lang=$l";
+      $def = in_array("fr", $langs) ? "fr" : (in_array("en", $langs) ? "en" : $langs[0]);
       $frag .= "  <url>\n";
-      $frag .= "    <loc>$base</loc>\n";
-      $frag .= "    <xhtml:link rel=\"alternate\" hreflang=\"fr\" href=\"$base\"/>\n";
+      $frag .= "    <loc>" . $url($def) . "</loc>\n";
       foreach ($langs as $l) {
-        $frag .= "    <xhtml:link rel=\"alternate\" hreflang=\"$l\" href=\"{$base}?lang=$l\"/>\n";
+        $frag .= "    <xhtml:link rel=\"alternate\" hreflang=\"$l\" href=\"" . $url($l) . "\"/>\n";
       }
-      $frag .= "    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"$base\"/>\n";
+      $frag .= "    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"" . $url($def) . "\"/>\n";
       $frag .= "    <changefreq>monthly</changefreq>\n";
       $frag .= "    <priority>0.7</priority>\n";
       $frag .= "  </url>\n";

@@ -15,6 +15,21 @@ if (!$post || $post['status'] !== 'published') {
     exit;
 }
 
+// Article non publié dans cette langue : page de renvoi (le site est pré-rendu,
+// pas de redirection serveur possible) vers une version disponible.
+if (!sk_post_available($post, lang())) {
+    $to = sk_post_fallback_lang($post);
+    $url = $to === null ? '/blog/' : '/blog/' . $post['slug'] . '/' . ($to === 'fr' ? '' : '?lang=' . $to);
+    $u = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
+    echo '<!DOCTYPE html><html lang="' . lang() . '"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow">'
+       . '<meta http-equiv="refresh" content="0;url=' . $u . '"><title>Sparklin</title></head>'
+       . '<body><a href="' . $u . '">Sparklin</a><script>location.replace(' . json_encode($url) . ')</script></body></html>';
+    exit;
+}
+
+// Langues réellement publiées (hreflang, URL de référence)
+$postLangs = array_values(array_filter(['fr','en','de','es','th','ms','id','tr','vi','fil'], fn($l) => sk_post_in_lang($post, $l)));
+
 $publishedLabel = sk_format_date($post['published_at'] ?? null);
 $authorInitial  = mb_strtoupper(mb_substr($post['author'] ?: 'M', 0, 1));
 $pageTitle      = $post['meta_title'] ?: $post['title'];
@@ -52,17 +67,19 @@ $heroImage      = $post['hero_image']
     'datePublished' => $post['published_at'],
     'author' => ['@type' => 'Person', 'name' => $post['author']],
     'publisher' => ['@type' => 'Organization', 'name' => 'Sparklin', 'url' => 'https://sparklin.io'],
-    'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => 'https://sparklin.io/blog/' . $post['slug'] . '/'],
+    'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => 'https://sparklin.io/blog/' . $post['slug'] . '/' . (lang() === 'fr' ? '' : '?lang=' . lang())],
   ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
   </script>
   <?php
   require_once $_SERVER['DOCUMENT_ROOT'].'/includes/seo.php';
+  $GLOBALS['sk_seo_path'] = '/blog/' . $post['slug'] . '/';
   sk_seo_head(array_filter([
     'title' => $pageTitle,
     'desc' => $pageDesc,
     'type' => 'article',
     'image' => $heroImage,
     'imageAlt' => $post['hero_image_alt'],
+    'langs' => $postLangs,
   ]));
   ?>
 </head>

@@ -2613,7 +2613,7 @@ var UI_STRINGS = {
     artLang:        "Langues de l'article",
     artLangAll:     'Toutes les langues',
     artLangFrOnly:  'Français seul',
-    artLangsInfo:   (n,t,list) => `Publié en <strong>${n} langue${n>1?'s':''}</strong> sur ${t} · ${list}<br>La traduction est générée à la publication.`,
+    artLangsInfo:   (n,t,list) => `Publié en <strong>${n} langue${n>1?'s':''}</strong> sur ${t} · ${list}<br>Rédigez en français ; la traduction est générée à la publication.${list.includes('🇫🇷') ? '' : '<br><strong>Le texte français ne sera pas publié.</strong>'}`,
     publishedOn:    'Publié sur',
     interfaceLang:  "Langue de l'interface",
     titlePlaceholder: "Titre de l'article…",
@@ -2767,7 +2767,7 @@ var UI_STRINGS = {
     artLang:        'Article languages',
     artLangAll:     'All languages',
     artLangFrOnly:  'French only',
-    artLangsInfo:   (n,t,list) => `Published in <strong>${n} language${n>1?'s':''}</strong> of ${t} · ${list}<br>Translations are generated on publish.`,
+    artLangsInfo:   (n,t,list) => `Published in <strong>${n} language${n>1?'s':''}</strong> of ${t} · ${list}<br>Write in French; translations are generated on publish.${list.includes('🇫🇷') ? '' : '<br><strong>The French text will not be published.</strong>'}`,
     publishedOn:    'Published on',
     interfaceLang:  'Interface language',
     titlePlaceholder: 'Article title…',
@@ -3185,26 +3185,26 @@ function setLabel(id, text) {
 }
 
 /* ── Article languages (multi-select) ──
-   FR est la langue source (toujours incluse) ; les autres cases choisissent
-   les langues dans lesquelles l'article est publié (traduit à la publication). */
+   L'article se rédige en français ; les cases choisissent les langues dans
+   lesquelles il est publié (français compris), au moins une. */
 var currentArtLangs = new Set(ALL_LANG_CODES);
 
-function getArtLangs() { return ALL_LANG_CODES.filter(c => c === 'fr' || currentArtLangs.has(c)); }
+function getArtLangs() { return ALL_LANG_CODES.filter(c => currentArtLangs.has(c)); }
 
 function renderArtLangGrid() {
   var grid = document.getElementById('art-lang-grid');
   if (!grid) return;
   grid.innerHTML = ALL_LANG_CODES.map(c => {
     var l = LANGS[c];
-    return '<button type="button" class="art-lang-btn' + (c === 'fr' ? ' locked' : '') + '" data-art-lang="' + c + '" aria-pressed="false" onclick="toggleArtLang(\'' + c + '\')">'
+    return '<button type="button" class="art-lang-btn" data-art-lang="' + c + '" aria-pressed="false" onclick="toggleArtLang(\'' + c + '\')">'
       + '<span class="lang-flag">' + l.flag + '</span><span class="lang-code">' + l.code.toUpperCase() + '</span><span class="lang-label">' + l.label + '</span></button>';
   }).join('');
   refreshArtLangs();
 }
 
 function toggleArtLang(c) {
-  if (c === 'fr') return;
-  if (currentArtLangs.has(c)) currentArtLangs.delete(c); else currentArtLangs.add(c);
+  if (currentArtLangs.has(c)) { if (currentArtLangs.size > 1) currentArtLangs.delete(c); }
+  else currentArtLangs.add(c);
   refreshArtLangs();
 }
 
@@ -3214,12 +3214,11 @@ function setAllArtLangs(all) {
 }
 
 function setArtLangs(list) {
-  currentArtLangs = new Set(['fr'].concat(Array.isArray(list) && list.length ? list : ALL_LANG_CODES));
+  currentArtLangs = new Set(Array.isArray(list) && list.length ? list : ALL_LANG_CODES);
   refreshArtLangs();
 }
 
 function refreshArtLangs() {
-  currentArtLangs.add('fr');
   document.querySelectorAll('[data-art-lang]').forEach(b => {
     var on = currentArtLangs.has(b.dataset.artLang);
     b.classList.toggle('selected', on);
@@ -3241,7 +3240,7 @@ function artLangsOf(a) {
   var l = a && a.raw && a.raw.languages;
   return Array.isArray(l) && l.length ? l : ALL_LANG_CODES;
 }
-function artHasLang(a, code) { return code === 'fr' || artLangsOf(a).indexOf(code) !== -1; }
+function artHasLang(a, code) { return artLangsOf(a).indexOf(code) !== -1; }
 function langBadge(a) {
   var langs = artLangsOf(a);
   var shown = langs.slice(0, 4).map(c => (LANGS[c] || LANGS.fr).flag).join('');

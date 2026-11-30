@@ -55,13 +55,22 @@ async function triggerTranslate(req, id) {
 
 const SITE_LANGS = ["fr", "en", "de", "es", "th", "ms", "id", "tr", "vi", "fil"];
 
-// Langues de publication d'un article : sous-ensemble des langues du site, "fr"
-// (langue source) toujours incluse. null = absent de la requête (ne rien changer).
+// Langues de publication d'un article : sous-ensemble des langues du site (le
+// français, langue de rédaction, est lui aussi facultatif ; au moins une langue).
+// null = absent de la requête (ne rien changer).
 function cleanLanguages(v) {
   if (!Array.isArray(v)) return null;
   const set = new Set(v.filter((l) => SITE_LANGS.includes(l)));
-  set.add("fr");
+  if (!set.size) set.add("fr");
   return SITE_LANGS.filter((l) => set.has(l));
+}
+
+// URL de référence d'un article : français, sinon anglais, sinon 1re langue choisie.
+function postUrl(post) {
+  const base = `https://sparklin.io/blog/${post.slug}/`;
+  const l = Array.isArray(post.languages) ? post.languages : null;
+  if (!l || !l.length || l.includes("fr")) return base;
+  return `${base}?lang=${l.includes("en") ? "en" : l[0]}`;
 }
 
 function slugify(str) {
@@ -118,7 +127,7 @@ export default async (req) => {
       const created = (await resp.json())[0];
       if (row.status === "published") {
         await triggerRebuild();
-        await triggerIndexNow(`https://sparklin.io/blog/${row.slug}/`);
+        await triggerIndexNow(postUrl(row));
         await triggerTranslate(req, created.id);
       }
       return json(201, { ok: true, post: created });
@@ -160,7 +169,7 @@ export default async (req) => {
       if (patch.status !== undefined || updated.status === "published") {
         await triggerRebuild();
         if (updated.status === "published") {
-          await triggerIndexNow(`https://sparklin.io/blog/${updated.slug}/`);
+          await triggerIndexNow(postUrl(updated));
           await triggerTranslate(req, updated.id);
         }
       }
