@@ -43,7 +43,7 @@ function sk_livres_blancs(): array {
     ],
     'sections' => [
       ['Un argument pour attirer et fidéliser', 'Les conducteurs électriques préparent leurs arrêts avec des cartes et des applications comme ChargeMap, où l’on peut chercher par type de lieu. Peu de restaurants proposent la recharge, et moins encore la mettent en avant. La recharge peut être facturée, offerte aux clients de la salle, ou servir à votre personnel pendant son service.'],
-      ['Partir de la durée du repas, pas de la puissance maximale', 'Spark 1 et Spark Plus délivrent 3,7 kW : pendant un repas d’1 h 30, un client récupère environ 5,5 kWh, soit une trentaine de kilomètres. Pour une recharge plus rapide, Spark by Go-e va de 7 à 22 kW, dans la limite de ce que le véhicule accepte. La recharge rapide en courant continu est généralement excessive pour le temps d’un repas.'],
+      ['Partir de la durée du repas, pas de la puissance maximale', 'Spark 1 et Spark Plus délivrent 3,7 kW : pendant un repas d’1 h 30, un client récupère environ 5,5 kWh, soit une trentaine de kilomètres. Pour une recharge plus rapide, Spark powered by go-e va de 7,4 à 22 kW, dans la limite de ce que le véhicule accepte. La recharge rapide en courant continu est généralement excessive pour le temps d’un repas.'],
       ['Ce que dit la loi', 'Depuis le 1er janvier 2025, un bâtiment non résidentiel existant dont le parking compte plus de 20 places doit disposer d’au moins un point de recharge accessible PMR, puis d’un point par tranche de 20 places. Beaucoup de restaurants ont un parking plus petit et ne sont pas concernés. Une exemption existe pour les PME propriétaires et occupantes. Au-delà de 3,7 kW, l’installation est confiée à un professionnel qualifié IRVE.'],
       ['Protéger la cuisine', 'Les pics de consommation de la cuisine coïncident avec ceux de vos clients. Un module de gestion de l’énergie ajuste la puissance des bornes pour éviter un dépassement au moment du coup de feu.'],
     ],
@@ -65,12 +65,12 @@ function sk_livres_blancs(): array {
     ],
     'sections' => [
       ['Pourquoi s’équiper maintenant', 'La recharge sur place permet d’arriver, brancher et repartir le lendemain avec une batterie pleine. Les grandes chaînes ont annoncé des programmes d’équipement ; pour un hôtel indépendant, l’enjeu est de ne pas leur laisser cet avantage. La borne sert aussi aux voyageurs d’affaires, aux séminaires et aux clients du restaurant, et appuie votre démarche environnementale.'],
-      ['Deux usages, deux puissances', 'Le client qui dort chez vous laisse sa voiture 10 à 14 heures : à 3,7 kW (Spark 1, Spark Plus), il récupère environ 37 à 52 kWh, soit de l’ordre de 200 à 300 km. Le client de passage, présent 2 à 4 heures pour un déjeuner ou une réunion, profite davantage d’une borne plus puissante, comme Spark by Go-e (7 à 22 kW), si son véhicule l’accepte.'],
+      ['Deux usages, deux puissances', 'Le client qui dort chez vous laisse sa voiture 10 à 14 heures : à 3,7 kW (Spark 1, Spark Plus), il récupère environ 37 à 52 kWh, soit de l’ordre de 200 à 300 km. Le client de passage, présent 2 à 4 heures pour un déjeuner ou une réunion, profite davantage d’une borne plus puissante, comme Spark powered by go-e (7,4 à 22 kW), si son véhicule l’accepte.'],
       ['Ce que dit la loi', 'Depuis le 1er janvier 2025, un hôtel existant dont le parking compte plus de 20 places doit disposer d’au moins un point de recharge sur une place PMR, puis d’un point par tranche de 20 places. Un hôtel possédé et occupé par une PME est exempté. Un hôtel neuf ou fortement rénové doit prévoir le pré-équipement dès 10 places.'],
       ['Facturer et piloter', 'La recharge peut être incluse, offerte ou facturée au kWh. Un pilotage de l’énergie fait charger les véhicules quand l’hôtel consomme peu, notamment la nuit, sans dépasser la puissance souscrite.'],
     ],
     'faq' => [
-      ['Comment le client branche-t-il son véhicule ?', 'Spark 1 est équipée d’une prise de type E/F : le client utilise son câble de recharge sur prise domestique. Spark by Go-e dispose d’un câble Type 2.'],
+      ['Comment le client branche-t-il son véhicule ?', 'Spark 1 est équipée d’une prise de type E/F : le client utilise son câble de recharge sur prise domestique. Spark powered by go-e dispose d’un câble Type 2.'],
       ['Faut-il ouvrir les bornes au public ?', 'Non. Si vous le faites, des règles s’appliquent : paiement par carte sans abonnement, prix affiché et interopérabilité.'],
     ],
   ],
